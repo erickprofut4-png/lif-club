@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -204,6 +205,14 @@
     .btn-success { background: linear-gradient(135deg, #16a34a, #22c55e); color: #052e16; }
     .btn-warn { background: linear-gradient(135deg, #ca8a04, #eab308); color: #1c1917; }
     .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .btn-danger-outline {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      color: #fca5a5;
+    }
+    .btn-danger-outline:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.26);
+    }
     .btn-info { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #062238; }
 
     .auth-prompt {
@@ -247,6 +256,32 @@
     .stat-label { display: block; font-size: 0.8rem; color: var(--muted); }
     .stat-value { display: block; margin-top: 4px; font-size: 1.55rem; font-weight: 800; color: var(--blue); }
 
+    /* Zona de limpeza / manutenção */
+    .maintenance-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .maintenance-box strong {
+      color: #fca5a5;
+      display: block;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+
+    .maintenance-box .item-meta {
+      margin: 0;
+      max-width: 650px;
+    }
+
     .list { display: grid; gap: 12px; }
 
     .item {
@@ -284,7 +319,7 @@
       position: fixed;
       right: 16px;
       bottom: 16px;
-      z-index: 999;
+      z-index: 1200;
       display: grid;
       gap: 8px;
       max-width: 360px;
@@ -302,6 +337,59 @@
 
     .toast.ok { border-color: var(--ok); }
     .toast.err { border-color: var(--err); }
+
+    /* Modal customizado de confirmação (substitui confirm/alert nativos) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 12, 0.78);
+      backdrop-filter: blur(4px);
+      z-index: 1100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-1);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      color: #fca5a5;
+    }
+
+    .modal-card p {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .modal-card .modal-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      background: var(--bg-2);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
 
     .validation-box {
       margin-top: 14px;
@@ -417,6 +505,18 @@
         <div class="stat-card"><span class="stat-label">Ingressos gerados</span><span id="statTickets" class="stat-value">0</span></div>
       </div>
 
+      <!-- NOVA ZONA DE LIMPEZA / MANUTENÇÃO -->
+      <div class="maintenance-box">
+        <div>
+          <strong>Zona de Limpeza / Manutenção</strong>
+          <p class="item-meta">
+            Apaga <strong>todos os eventos e ingressos gerados</strong> permanentemente para começar do zero.
+            Clientes cadastrados, níveis VIP, promoções/rebaixamentos, bloqueios e contas Admin/Segurança são mantidos intactos.
+          </p>
+        </div>
+        <button id="btnResetEventsTickets" type="button" class="btn-danger">Apagar todos os eventos e ingressos</button>
+      </div>
+
       <h3>Criar novo evento</h3>
       <form id="createEventForm" class="form-grid cols-3">
         <label>
@@ -471,11 +571,25 @@
     </section>
   </div>
 
+  <!-- MODAL DE CONFIRMAÇÃO DE SEGURANÇA -->
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card">
+      <h3 id="confirmModalTitle">Confirmar ação</h3>
+      <p id="confirmModalMessage"></p>
+      <div id="confirmModalNote" class="modal-note hidden"></div>
+      <div class="modal-actions">
+        <button id="confirmModalCancel" type="button" class="btn-secondary">Cancelar</button>
+        <button id="confirmModalOk" type="button" class="btn-danger">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <div id="toastArea" class="toast-area" aria-live="polite"></div>
 
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
+    // Mesmas constantes originais do seu Supabase (nenhuma alteração necessária no banco!)
     const SUPABASE_URL = "https://nvyzxyeswfwxybqofoao.supabase.co";
     const SUPABASE_KEY = "sb_publishable_3viQ2C8UDLJjKZyeDNkDOA_CXxvM8fJ";
     const TABLE_NAME = "lifeclub_store";
@@ -537,7 +651,12 @@
       vipRequests: []
     };
 
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    let supabase = null;
+    try {
+      supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+    } catch {
+      supabase = null;
+    }
 
     const els = {
       syncDot: document.getElementById("syncDot"),
@@ -562,6 +681,7 @@
       statEvents: document.getElementById("statEvents"),
       statVips: document.getElementById("statVips"),
       statTickets: document.getElementById("statTickets"),
+      btnResetEventsTickets: document.getElementById("btnResetEventsTickets"),
       createEventForm: document.getElementById("createEventForm"),
       adminEventsList: document.getElementById("adminEventsList"),
       adminVipRequestsList: document.getElementById("adminVipRequestsList"),
@@ -571,11 +691,51 @@
       validateForm: document.getElementById("validateForm"),
       ticketCodeInput: document.getElementById("ticketCodeInput"),
       validationResult: document.getElementById("validationResult"),
+      confirmModal: document.getElementById("confirmModal"),
+      confirmModalTitle: document.getElementById("confirmModalTitle"),
+      confirmModalMessage: document.getElementById("confirmModalMessage"),
+      confirmModalNote: document.getElementById("confirmModalNote"),
+      confirmModalCancel: document.getElementById("confirmModalCancel"),
+      confirmModalOk: document.getElementById("confirmModalOk"),
       toastArea: document.getElementById("toastArea")
     };
 
     let db = readFallback();
     let isSaving = false;
+    let modalResolve = null;
+
+    // Modal de confirmação customizado (funciona em qualquer navegador/iframe)
+    function askConfirmation({ title, message, note = "", confirmText = "Confirmar" }) {
+      els.confirmModalTitle.textContent = title;
+      els.confirmModalMessage.textContent = message;
+      if (note) {
+        els.confirmModalNote.textContent = note;
+        els.confirmModalNote.classList.remove("hidden");
+      } else {
+        els.confirmModalNote.classList.add("hidden");
+      }
+      els.confirmModalOk.textContent = confirmText;
+      els.confirmModal.classList.remove("hidden");
+
+      return new Promise((resolve) => {
+        modalResolve = resolve;
+      });
+    }
+
+    function closeConfirmation(result) {
+      els.confirmModal.classList.add("hidden");
+      if (modalResolve) {
+        const fn = modalResolve;
+        modalResolve = null;
+        fn(result);
+      }
+    }
+
+    els.confirmModalCancel.addEventListener("click", () => closeConfirmation(false));
+    els.confirmModalOk.addEventListener("click", () => closeConfirmation(true));
+    els.confirmModal.addEventListener("click", (e) => {
+      if (e.target === els.confirmModal) closeConfirmation(false);
+    });
 
     function normalizeDb(raw) {
       const base = raw && typeof raw === "object" ? raw : {};
@@ -664,31 +824,40 @@
     }
 
     async function pullFromSupabase(silent = false) {
-      if (isSaving) return;
-      const { data, error } = await supabase
-        .from(TABLE_NAME)
-        .select("data")
-        .eq("key", STORE_KEY)
-        .maybeSingle();
-
-      if (error) {
-        setSyncStatus("err", "Offline/RLS: usando cache local");
-        if (!silent) showToast("Falha ao ler Supabase: " + error.message, "err");
+      if (isSaving || !supabase) {
+        if (!supabase) setSyncStatus("err", "Modo local de teste");
         render();
         return;
       }
+      try {
+        const { data, error } = await supabase
+          .from(TABLE_NAME)
+          .select("data")
+          .eq("key", STORE_KEY)
+          .maybeSingle();
 
-      if (!data) {
-        db = normalizeDb(db);
+        if (error) {
+          setSyncStatus("err", "Offline/RLS: usando cache local");
+          if (!silent) showToast("Falha ao ler Supabase: " + error.message, "err");
+          render();
+          return;
+        }
+
+        if (!data) {
+          db = normalizeDb(db);
+          writeFallback(db);
+          await pushToSupabase(db, true);
+          return;
+        }
+
+        db = normalizeDb(data.data);
         writeFallback(db);
-        await pushToSupabase(db, true);
-        return;
+        setSyncStatus("ok", "Ao vivo com Supabase");
+        render();
+      } catch {
+        setSyncStatus("err", "Modo local de teste (sem conexão)");
+        render();
       }
-
-      db = normalizeDb(data.data);
-      writeFallback(db);
-      setSyncStatus("ok", "Ao vivo com Supabase");
-      render();
     }
 
     async function pushToSupabase(nextDb, silent = false) {
@@ -696,23 +865,34 @@
       writeFallback(db);
       render();
 
-      isSaving = true;
-      const { error } = await supabase
-        .from(TABLE_NAME)
-        .upsert(
-          { key: STORE_KEY, data: db, updated_at: new Date().toISOString() },
-          { onConflict: "key" }
-        );
-      isSaving = false;
-
-      if (error) {
-        setSyncStatus("err", "Salvo só local (verifique RLS do Supabase)");
-        if (!silent) showToast("Não sincronizou no Supabase: " + error.message, "err");
-        return false;
+      if (!supabase) {
+        setSyncStatus("err", "Salvo localmente (modo teste)");
+        return true;
       }
 
-      setSyncStatus("ok", "Ao vivo com Supabase");
-      return true;
+      isSaving = true;
+      try {
+        const { error } = await supabase
+          .from(TABLE_NAME)
+          .upsert(
+            { key: STORE_KEY, data: db, updated_at: new Date().toISOString() },
+            { onConflict: "key" }
+          );
+        isSaving = false;
+
+        if (error) {
+          setSyncStatus("err", "Salvo só local (verifique RLS do Supabase)");
+          if (!silent) showToast("Não sincronizou no Supabase: " + error.message, "err");
+          return false;
+        }
+
+        setSyncStatus("ok", "Ao vivo com Supabase");
+        return true;
+      } catch {
+        isSaving = false;
+        setSyncStatus("err", "Salvo localmente (modo teste)");
+        return false;
+      }
     }
 
     function render() {
@@ -818,6 +998,8 @@
       els.statVips.textContent = String(clients.filter((u) => u.tier === "vip").length);
       els.statTickets.textContent = String(db.tickets.length);
 
+      els.btnResetEventsTickets.disabled = db.events.length === 0 && db.tickets.length === 0;
+
       els.adminEventsList.innerHTML = db.events.length === 0
         ? `<div class="item"><span class="item-meta">Nenhum evento cadastrado.</span></div>`
         : db.events.map((ev) => {
@@ -869,8 +1051,11 @@
                   <button type="button" class="${isVip ? "btn-secondary" : "btn-info"}" data-action="toggle-vip" data-user-id="${escapeHtml(u.id)}">
                     ${isVip ? "Rebaixar para comum" : "Promover para VIP"}
                   </button>
-                  <button type="button" class="${u.banned ? "btn-success" : "btn-danger"}" data-action="toggle-ban" data-user-id="${escapeHtml(u.id)}">
+                  <button type="button" class="${u.banned ? "btn-success" : "btn-warn"}" data-action="toggle-ban" data-user-id="${escapeHtml(u.id)}">
                     ${u.banned ? "Desbloquear" : "Bloquear"}
+                  </button>
+                  <button type="button" class="btn-danger-outline" data-action="delete-user" data-user-id="${escapeHtml(u.id)}">
+                    Excluir cliente
                   </button>
                 </div>
               </div>
@@ -895,6 +1080,32 @@
     els.btnFocusRegister.addEventListener("click", () => {
       els.registerForm.scrollIntoView({ behavior: "smooth", block: "center" });
       els.registerName.focus();
+    });
+
+    // NOVA AÇÃO: Apagar todos os eventos e ingressos (com confirmação dupla)
+    els.btnResetEventsTickets.addEventListener("click", async () => {
+      const currentUser = getCurrentUser();
+      if (!currentUser || currentUser.role !== "admin") return;
+
+      const step1 = await askConfirmation({
+        title: "Apagar todos os eventos e ingressos?",
+        message: "Esta ação vai remover TODOS os eventos cadastrados e TODOS os ingressos gerados.",
+        note: "Mantidos intactos: clientes cadastrados, níveis VIP, promoções/rebaixamentos, bloqueios e contas Admin/Segurança.",
+        confirmText: "Sim, continuar"
+      });
+      if (!step1) return;
+
+      const step2 = await askConfirmation({
+        title: "Confirmação final",
+        message: `Tem certeza absoluta? Serão apagados ${db.events.length} evento(s) e ${db.tickets.length} ingresso(s) permanentemente.`,
+        note: "Essa operação não pode ser desfeita.",
+        confirmText: "Apagar tudo agora"
+      });
+      if (!step2) return;
+
+      DEFAULT_DB.events = [];
+      await pushToSupabase({ ...db, events: [], tickets: [] });
+      showToast("Todos os eventos e ingressos foram apagados. Configurações de clientes mantidas!", "ok");
     });
 
     els.loginForm.addEventListener("submit", async (event) => {
@@ -1094,7 +1305,11 @@
 
       if (action === "delete-event") {
         const eventId = target.dataset.eventId;
-        await pushToSupabase({ ...db, events: db.events.filter((e) => e.id !== eventId) });
+        await pushToSupabase({
+          ...db,
+          events: db.events.filter((e) => e.id !== eventId),
+          tickets: db.tickets.filter((t) => t.eventId !== eventId)
+        });
         showToast("Evento excluído.", "ok");
       } else if (action === "approve-vip" || action === "reject-vip") {
         const reqId = target.dataset.reqId;
@@ -1117,17 +1332,41 @@
         const nextUsers = db.users.map((u) => (u.id === userId ? { ...u, banned: !u.banned } : u));
         await pushToSupabase({ ...db, users: nextUsers });
         showToast("Bloqueio atualizado.", "ok");
+      } else if (action === "delete-user") {
+        const userId = target.dataset.userId;
+        const userToDelete = db.users.find((u) => u.id === userId && u.role === "client");
+        if (!userToDelete) return;
+
+        const ok = await askConfirmation({
+          title: "Excluir cliente permanentemente?",
+          message: `Você está prestes a excluir "${userToDelete.name}" (@${userToDelete.username}) para sempre.`,
+          note: "Todos os ingressos e solicitações VIP deste cliente também serão removidos do sistema.",
+          confirmText: "Excluir permanentemente"
+        });
+        if (!ok) return;
+
+        await pushToSupabase({
+          ...db,
+          users: db.users.filter((u) => u.id !== userId),
+          tickets: db.tickets.filter((t) => t.userId !== userId),
+          vipRequests: db.vipRequests.filter((r) => r.userId !== userId)
+        });
+        showToast(`Cliente "${userToDelete.name}" excluído permanentemente.`, "ok");
       }
     });
 
-    supabase
-      .channel("lifeclub-db-live")
-      .on("postgres_changes", { event: "*", schema: "public", table: TABLE_NAME }, () => {
-        pullFromSupabase(true);
-      })
-      .subscribe((status) => {
-        if (status === "SUBSCRIBED") setSyncStatus("ok", "Ao vivo com Supabase");
-      });
+    if (supabase) {
+      try {
+        supabase
+          .channel("lifeclub-db-live")
+          .on("postgres_changes", { event: "*", schema: "public", table: TABLE_NAME }, () => {
+            pullFromSupabase(true);
+          })
+          .subscribe((status) => {
+            if (status === "SUBSCRIBED") setSyncStatus("ok", "Ao vivo com Supabase");
+          });
+      } catch {}
+    }
 
     render();
     pullFromSupabase(true);
@@ -1135,3 +1374,4 @@
   </script>
 </body>
 </html>
+```
