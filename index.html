@@ -559,7 +559,7 @@
       <form id="validateForm" class="form-grid cols-2">
         <label>
           Código do ingresso
-          <input id="ticketCodeInput" name="code" type="text" required placeholder="Ex.: LC-A1B2C3D4" />
+          <input id="ticketCodeInput" name="code" type="text" required placeholder="Ex.: LC-7629" />
         </label>
         <div style="display: flex; align-items: end;">
           <button type="submit" class="btn-info" style="width: 100%;">Validar ingresso</button>
@@ -817,10 +817,8 @@
     }
 
     function generateTicketCode() {
-      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      let part = "";
-      for (let i = 0; i < 8; i += 1) part += alphabet[Math.floor(Math.random() * alphabet.length)];
-      return "LC-" + part;
+      const num = Math.floor(1000 + Math.random() * 9000);
+      return "LC-" + num;
     }
 
     async function pullFromSupabase(silent = false) {
