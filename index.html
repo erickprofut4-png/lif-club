@@ -15,7 +15,6 @@
       --text: #f3f5ff;
       --muted: #9aa4c7;
       --purple: #8b5cf6;
-      --purple-dark: #6d28d9;
       --blue: #38bdf8;
       --blue-dark: #0284c7;
       --ok: #22c55e;
@@ -82,6 +81,24 @@
       color: var(--muted);
     }
 
+    .sync-status {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .sync-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--warn);
+    }
+    .sync-dot.ok { background: var(--ok); }
+    .sync-dot.err { background: var(--err); }
+
     .header-actions {
       display: flex;
       flex-wrap: wrap;
@@ -105,9 +122,7 @@
     }
 
     @media (min-width: 820px) {
-      .auth-grid {
-        grid-template-columns: 1fr 1fr;
-      }
+      .auth-grid { grid-template-columns: 1fr 1fr; }
     }
 
     .card {
@@ -164,10 +179,7 @@
       box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
     }
 
-    textarea {
-      min-height: 76px;
-      resize: vertical;
-    }
+    textarea { min-height: 76px; resize: vertical; }
 
     button {
       border: 0;
@@ -186,34 +198,13 @@
       transform: translateY(-1px);
     }
 
-    button:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn-secondary {
-      background: var(--bg-2);
-      border: 1px solid var(--border);
-    }
-
-    .btn-success {
-      background: linear-gradient(135deg, #16a34a, #22c55e);
-      color: #052e16;
-    }
-
-    .btn-warn {
-      background: linear-gradient(135deg, #ca8a04, #eab308);
-      color: #1c1917;
-    }
-
-    .btn-danger {
-      background: linear-gradient(135deg, #dc2626, #ef4444);
-    }
-
-    .btn-info {
-      background: linear-gradient(135deg, #0284c7, #38bdf8);
-      color: #062238;
-    }
+    .btn-secondary { background: var(--bg-2); border: 1px solid var(--border); }
+    .btn-success { background: linear-gradient(135deg, #16a34a, #22c55e); color: #052e16; }
+    .btn-warn { background: linear-gradient(135deg, #ca8a04, #eab308); color: #1c1917; }
+    .btn-danger { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .btn-info { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #062238; }
 
     .auth-prompt {
       margin-top: 14px;
@@ -239,11 +230,6 @@
       cursor: pointer;
     }
 
-    .link-btn:hover:not(:disabled) {
-      filter: brightness(1.15);
-      transform: none;
-    }
-
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -258,24 +244,10 @@
       padding: 14px;
     }
 
-    .stat-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .stat-label { display: block; font-size: 0.8rem; color: var(--muted); }
+    .stat-value { display: block; margin-top: 4px; font-size: 1.55rem; font-weight: 800; color: var(--blue); }
 
-    .stat-value {
-      display: block;
-      margin-top: 4px;
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: var(--blue);
-    }
-
-    .list {
-      display: grid;
-      gap: 12px;
-    }
+    .list { display: grid; gap: 12px; }
 
     .item {
       background: var(--bg-2);
@@ -289,18 +261,8 @@
       gap: 12px;
     }
 
-    .item-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .actions-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
+    .item-meta { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .actions-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
     .pill {
       display: inline-block;
@@ -314,9 +276,8 @@
 
     .pill-comum { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
     .pill-vip { background: rgba(139, 92, 246, 0.28); color: #ddd6fe; }
-    .pill-pendente { background: rgba(234, 179, 8, 0.22); color: #fde047; }
-    .pill-aprovado, .pill-valido { background: rgba(34, 197, 94, 0.22); color: #86efac; }
-    .pill-recusado, .pill-banido, .pill-inexistente { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
+    .pill-valido { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .pill-banido, .pill-inexistente { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
     .pill-utilizado { background: rgba(56, 189, 248, 0.22); color: #7dd3fc; }
 
     .toast-area {
@@ -369,9 +330,14 @@
         <p class="brand-creator">Criado por Erick Matheus Silva Paixao</p>
         <h1 class="brand-title">LIFE CLUB</h1>
         <p class="brand-sub">Plataforma de Eventos, Acesso VIP e Validação na Portaria</p>
+        <div class="sync-status">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncText">Conectando ao Supabase...</span>
+        </div>
       </div>
       <div class="header-actions">
         <span id="sessionBadge" class="session-badge">Desconectado</span>
+        <button id="btnRefresh" class="btn-secondary" type="button">Atualizar</button>
         <button id="btnLogout" class="btn-secondary hidden" type="button">Sair</button>
       </div>
     </header>
@@ -507,19 +473,31 @@
 
   <div id="toastArea" class="toast-area" aria-live="polite"></div>
 
-  <script>
-    (() => {
-      "use strict";
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-      const STORAGE_KEYS = {
-        users: "lifeclub_users_v2",
-        events: "lifeclub_events_v1",
-        tickets: "lifeclub_tickets_v1",
-        vipRequests: "lifeclub_vip_requests_v1",
-        session: "lifeclub_session_v2"
-      };
+    const SUPABASE_URL = "https://nvyzxyeswfwxybqofoao.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_3viQ2C8UDLJjKZyeDNkDOA_CXxvM8fJ";
+    const TABLE_NAME = "lifeclub_store";
+    const STORE_KEY = "lifeclub_db_v1";
 
-      const DEFAULT_USERS = [
+    const STORAGE_KEYS = {
+      dbFallback: "lifeclub_db_fallback_v1",
+      session: "lifeclub_session_sb_v1"
+    };
+
+    function hashPassword(text) {
+      let h = 2166136261;
+      const input = String(text);
+      for (let i = 0; i < input.length; i += 1) {
+        h ^= input.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return "fnv1a_" + (h >>> 0).toString(16);
+    }
+
+    const DEFAULT_DB = {
+      users: [
         {
           id: "u-admin",
           name: "Administrador",
@@ -538,9 +516,8 @@
           tier: "comum",
           banned: false
         }
-      ];
-
-      const DEFAULT_EVENTS = [
+      ],
+      events: [
         {
           id: "ev-1",
           title: "LIFE CLUB Opening Night",
@@ -555,216 +532,241 @@
           description: "Edição especial de house e techno com acesso prioritário para membros VIP.",
           limit: 80
         }
-      ];
+      ],
+      tickets: [],
+      vipRequests: []
+    };
 
-      const els = {
-        sessionBadge: document.getElementById("sessionBadge"),
-        btnLogout: document.getElementById("btnLogout"),
-        authSection: document.getElementById("authSection"),
-        loginForm: document.getElementById("loginForm"),
-        btnFocusRegister: document.getElementById("btnFocusRegister"),
-        registerForm: document.getElementById("registerForm"),
-        registerName: document.getElementById("registerName"),
-        clientPanel: document.getElementById("clientPanel"),
-        clientTierBadge: document.getElementById("clientTierBadge"),
-        clientEventsList: document.getElementById("clientEventsList"),
-        clientTicketsList: document.getElementById("clientTicketsList"),
-        vipStatusTitle: document.getElementById("vipStatusTitle"),
-        vipStatusDesc: document.getElementById("vipStatusDesc"),
-        btnRequestVip: document.getElementById("btnRequestVip"),
-        adminPanel: document.getElementById("adminPanel"),
-        statClients: document.getElementById("statClients"),
-        statEvents: document.getElementById("statEvents"),
-        statVips: document.getElementById("statVips"),
-        statTickets: document.getElementById("statTickets"),
-        createEventForm: document.getElementById("createEventForm"),
-        adminEventsList: document.getElementById("adminEventsList"),
-        adminVipRequestsList: document.getElementById("adminVipRequestsList"),
-        adminUsersList: document.getElementById("adminUsersList"),
-        adminTicketsList: document.getElementById("adminTicketsList"),
-        securityPanel: document.getElementById("securityPanel"),
-        validateForm: document.getElementById("validateForm"),
-        ticketCodeInput: document.getElementById("ticketCodeInput"),
-        validationResult: document.getElementById("validationResult"),
-        toastArea: document.getElementById("toastArea")
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const els = {
+      syncDot: document.getElementById("syncDot"),
+      syncText: document.getElementById("syncText"),
+      btnRefresh: document.getElementById("btnRefresh"),
+      sessionBadge: document.getElementById("sessionBadge"),
+      btnLogout: document.getElementById("btnLogout"),
+      authSection: document.getElementById("authSection"),
+      loginForm: document.getElementById("loginForm"),
+      btnFocusRegister: document.getElementById("btnFocusRegister"),
+      registerForm: document.getElementById("registerForm"),
+      registerName: document.getElementById("registerName"),
+      clientPanel: document.getElementById("clientPanel"),
+      clientTierBadge: document.getElementById("clientTierBadge"),
+      clientEventsList: document.getElementById("clientEventsList"),
+      clientTicketsList: document.getElementById("clientTicketsList"),
+      vipStatusTitle: document.getElementById("vipStatusTitle"),
+      vipStatusDesc: document.getElementById("vipStatusDesc"),
+      btnRequestVip: document.getElementById("btnRequestVip"),
+      adminPanel: document.getElementById("adminPanel"),
+      statClients: document.getElementById("statClients"),
+      statEvents: document.getElementById("statEvents"),
+      statVips: document.getElementById("statVips"),
+      statTickets: document.getElementById("statTickets"),
+      createEventForm: document.getElementById("createEventForm"),
+      adminEventsList: document.getElementById("adminEventsList"),
+      adminVipRequestsList: document.getElementById("adminVipRequestsList"),
+      adminUsersList: document.getElementById("adminUsersList"),
+      adminTicketsList: document.getElementById("adminTicketsList"),
+      securityPanel: document.getElementById("securityPanel"),
+      validateForm: document.getElementById("validateForm"),
+      ticketCodeInput: document.getElementById("ticketCodeInput"),
+      validationResult: document.getElementById("validationResult"),
+      toastArea: document.getElementById("toastArea")
+    };
+
+    let db = readFallback();
+    let isSaving = false;
+
+    function normalizeDb(raw) {
+      const base = raw && typeof raw === "object" ? raw : {};
+      const users = Array.isArray(base.users) ? base.users.slice() : [];
+      for (const demo of DEFAULT_DB.users) {
+        if (!users.some((u) => String(u.username).toLowerCase() === demo.username)) {
+          users.push(structuredClone(demo));
+        }
+      }
+      return {
+        users,
+        events: Array.isArray(base.events) ? base.events : structuredClone(DEFAULT_DB.events),
+        tickets: Array.isArray(base.tickets) ? base.tickets : [],
+        vipRequests: Array.isArray(base.vipRequests) ? base.vipRequests : []
       };
+    }
 
-      function hashPassword(text) {
-        let h = 2166136261;
-        const input = String(text);
-        for (let i = 0; i < input.length; i += 1) {
-          h ^= input.charCodeAt(i);
-          h = Math.imul(h, 16777619);
-        }
-        return "fnv1a_" + (h >>> 0).toString(16);
+    function readFallback() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.dbFallback);
+        if (!raw) return structuredClone(DEFAULT_DB);
+        return normalizeDb(JSON.parse(raw));
+      } catch {
+        return structuredClone(DEFAULT_DB);
+      }
+    }
+
+    function writeFallback(nextDb) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.dbFallback, JSON.stringify(nextDb));
+      } catch {}
+    }
+
+    function setSyncStatus(state, text) {
+      els.syncDot.className = "sync-dot " + state;
+      els.syncText.textContent = text;
+    }
+
+    function showToast(message, type = "info") {
+      const div = document.createElement("div");
+      div.className = `toast ${type}`;
+      div.textContent = message;
+      els.toastArea.appendChild(div);
+      setTimeout(() => div.remove(), 3600);
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[ch]));
+    }
+
+    function formatDate(isoLike) {
+      const d = new Date(isoLike);
+      if (Number.isNaN(d.getTime())) return String(isoLike);
+      return d.toLocaleString("pt-BR", {
+        day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function getSessionUserId() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS.session) || "null");
+        return parsed?.userId || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setSessionUserId(userIdOrNull) {
+      if (!userIdOrNull) localStorage.removeItem(STORAGE_KEYS.session);
+      else localStorage.setItem(STORAGE_KEYS.session, JSON.stringify({ userId: userIdOrNull }));
+    }
+
+    function getCurrentUser() {
+      const id = getSessionUserId();
+      if (!id) return null;
+      return db.users.find((u) => u.id === id) || null;
+    }
+
+    function generateTicketCode() {
+      const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      let part = "";
+      for (let i = 0; i < 8; i += 1) part += alphabet[Math.floor(Math.random() * alphabet.length)];
+      return "LC-" + part;
+    }
+
+    async function pullFromSupabase(silent = false) {
+      if (isSaving) return;
+      const { data, error } = await supabase
+        .from(TABLE_NAME)
+        .select("data")
+        .eq("key", STORE_KEY)
+        .maybeSingle();
+
+      if (error) {
+        setSyncStatus("err", "Offline/RLS: usando cache local");
+        if (!silent) showToast("Falha ao ler Supabase: " + error.message, "err");
+        render();
+        return;
       }
 
-      function readStorage(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          if (!raw) return structuredClone(fallback);
-          const parsed = JSON.parse(raw);
-          return parsed ?? structuredClone(fallback);
-        } catch {
-          return structuredClone(fallback);
-        }
+      if (!data) {
+        db = normalizeDb(db);
+        writeFallback(db);
+        await pushToSupabase(db, true);
+        return;
       }
 
-      function writeStorage(key, value) {
-        localStorage.setItem(key, JSON.stringify(value));
+      db = normalizeDb(data.data);
+      writeFallback(db);
+      setSyncStatus("ok", "Ao vivo com Supabase");
+      render();
+    }
+
+    async function pushToSupabase(nextDb, silent = false) {
+      db = normalizeDb(nextDb);
+      writeFallback(db);
+      render();
+
+      isSaving = true;
+      const { error } = await supabase
+        .from(TABLE_NAME)
+        .upsert(
+          { key: STORE_KEY, data: db, updated_at: new Date().toISOString() },
+          { onConflict: "key" }
+        );
+      isSaving = false;
+
+      if (error) {
+        setSyncStatus("err", "Salvo só local (verifique RLS do Supabase)");
+        if (!silent) showToast("Não sincronizou no Supabase: " + error.message, "err");
+        return false;
       }
 
-      function ensureSeedData() {
-        const existingUsers = readStorage(STORAGE_KEYS.users, null);
-        if (!Array.isArray(existingUsers) || existingUsers.length === 0) {
-          writeStorage(STORAGE_KEYS.users, DEFAULT_USERS);
-        } else {
-          const users = existingUsers.slice();
-          let changed = false;
-          for (const demo of DEFAULT_USERS) {
-            if (!users.some((u) => u.username.toLowerCase() === demo.username)) {
-              users.push(demo);
-              changed = true;
-            }
-          }
-          if (changed) writeStorage(STORAGE_KEYS.users, users);
-        }
+      setSyncStatus("ok", "Ao vivo com Supabase");
+      return true;
+    }
 
-        const existingEvents = readStorage(STORAGE_KEYS.events, null);
-        if (!Array.isArray(existingEvents)) {
-          writeStorage(STORAGE_KEYS.events, DEFAULT_EVENTS);
-        }
+    function render() {
+      const user = getCurrentUser();
+      els.authSection.classList.toggle("hidden", Boolean(user));
+      els.clientPanel.classList.add("hidden");
+      els.adminPanel.classList.add("hidden");
+      els.securityPanel.classList.add("hidden");
+      els.btnLogout.classList.toggle("hidden", !user);
 
-        if (!Array.isArray(readStorage(STORAGE_KEYS.tickets, null))) {
-          writeStorage(STORAGE_KEYS.tickets, []);
-        }
-
-        if (!Array.isArray(readStorage(STORAGE_KEYS.vipRequests, null))) {
-          writeStorage(STORAGE_KEYS.vipRequests, []);
-        }
+      if (!user) {
+        els.sessionBadge.textContent = "Desconectado";
+        return;
       }
 
-      function showToast(message, type = "info") {
-        const div = document.createElement("div");
-        div.className = `toast ${type}`;
-        div.textContent = message;
-        els.toastArea.appendChild(div);
-        setTimeout(() => {
-          div.remove();
-        }, 3600);
+      if (user.banned) {
+        setSessionUserId(null);
+        showToast("Sua conta foi bloqueada pelo administrador.", "err");
+        render();
+        return;
       }
 
-      function escapeHtml(value) {
-        return String(value).replace(/[&<>"']/g, (ch) => ({
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#39;"
-        }[ch]));
+      const roleLabel = user.role === "admin" ? "ADMIN" : user.role === "security" ? "SEGURANÇA" : "CLIENTE";
+      els.sessionBadge.textContent = `${user.name} (${roleLabel})`;
+
+      if (user.role === "client") {
+        els.clientPanel.classList.remove("hidden");
+        renderClientPanel(user);
+      } else if (user.role === "admin") {
+        els.adminPanel.classList.remove("hidden");
+        renderAdminPanel();
+      } else if (user.role === "security") {
+        els.securityPanel.classList.remove("hidden");
       }
+    }
 
-      function formatDate(isoLike) {
-        const d = new Date(isoLike);
-        if (Number.isNaN(d.getTime())) return String(isoLike);
-        return d.toLocaleString("pt-BR", {
-          day: "2-digit",
-          month: "2-digit",
-          year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit"
-        });
-      }
+    function renderClientPanel(user) {
+      const isVip = user.tier === "vip";
+      els.clientTierBadge.textContent = isVip ? "VIP" : "COMUM";
+      els.clientTierBadge.className = `pill ${isVip ? "pill-vip" : "pill-comum"}`;
 
-      function getSession() {
-        return readStorage(STORAGE_KEYS.session, null);
-      }
+      const myTickets = db.tickets.filter((t) => t.userId === user.id);
 
-      function setSession(userIdOrNull) {
-        if (!userIdOrNull) {
-          localStorage.removeItem(STORAGE_KEYS.session);
-        } else {
-          writeStorage(STORAGE_KEYS.session, { userId: userIdOrNull });
-        }
-      }
+      els.clientEventsList.innerHTML = db.events.length === 0
+        ? `<div class="item"><span class="item-meta">Nenhum evento disponível no momento.</span></div>`
+        : db.events.map((ev) => {
+            const issued = db.tickets.filter((t) => t.eventId === ev.id).length;
+            const remaining = Math.max(0, Number(ev.limit) - issued);
+            const hasTicket = myTickets.some((t) => t.eventId === ev.id);
+            const soldOut = remaining <= 0 && !hasTicket;
 
-      function getCurrentUser() {
-        const session = getSession();
-        if (!session?.userId) return null;
-        const users = readStorage(STORAGE_KEYS.users, []);
-        return users.find((u) => u.id === session.userId) || null;
-      }
-
-      function generateTicketCode() {
-        const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-        let part = "";
-        for (let i = 0; i < 8; i += 1) {
-          part += alphabet[Math.floor(Math.random() * alphabet.length)];
-        }
-        return "LC-" + part;
-      }
-
-      function render() {
-        const user = getCurrentUser();
-        const users = readStorage(STORAGE_KEYS.users, []);
-        const events = readStorage(STORAGE_KEYS.events, []);
-        const tickets = readStorage(STORAGE_KEYS.tickets, []);
-        const vipRequests = readStorage(STORAGE_KEYS.vipRequests, []);
-
-        els.authSection.classList.toggle("hidden", Boolean(user));
-        els.clientPanel.classList.add("hidden");
-        els.adminPanel.classList.add("hidden");
-        els.securityPanel.classList.add("hidden");
-        els.btnLogout.classList.toggle("hidden", !user);
-
-        if (!user) {
-          els.sessionBadge.textContent = "Desconectado";
-          return;
-        }
-
-        if (user.banned) {
-          setSession(null);
-          showToast("Sua conta foi bloqueada pelo administrador.", "err");
-          render();
-          return;
-        }
-
-        const roleLabel = user.role === "admin" ? "ADMIN" : user.role === "security" ? "SEGURANÇA" : "CLIENTE";
-        els.sessionBadge.textContent = `${user.name} (${roleLabel})`;
-
-        if (user.role === "client") {
-          els.clientPanel.classList.remove("hidden");
-          renderClientPanel(user, events, tickets, vipRequests);
-        } else if (user.role === "admin") {
-          els.adminPanel.classList.remove("hidden");
-          renderAdminPanel(users, events, tickets, vipRequests);
-        } else if (user.role === "security") {
-          els.securityPanel.classList.remove("hidden");
-        }
-      }
-
-      function renderClientPanel(user, events, tickets, vipRequests) {
-        const isVip = user.tier === "vip";
-        els.clientTierBadge.textContent = isVip ? "VIP" : "COMUM";
-        els.clientTierBadge.className = `pill ${isVip ? "pill-vip" : "pill-comum"}`;
-
-        const myTickets = tickets.filter((t) => t.userId === user.id);
-
-        if (events.length === 0) {
-          els.clientEventsList.innerHTML = `<div class="item"><span class="item-meta">Nenhum evento disponível no momento.</span></div>`;
-        } else {
-          els.clientEventsList.innerHTML = events.map((ev) => {
-            const eventTickets = tickets.filter((t) => t.eventId === ev.id);
-            const remaining = Math.max(0, Number(ev.limit) - eventTickets.length);
-            const alreadyHasTicket = myTickets.some((t) => t.eventId === ev.id);
-            const soldOut = remaining <= 0 && !alreadyHasTicket;
-
-            let btnHtml = `<button type="button" class="btn-success" data-action="generate-ticket" data-event-id="${escapeHtml(ev.id)}">Gerar ingresso</button>`;
-            if (alreadyHasTicket) {
-              btnHtml = `<button type="button" class="btn-secondary" disabled>INGRESSO GERADO</button>`;
-            } else if (soldOut) {
-              btnHtml = `<button type="button" class="btn-secondary" disabled>Esgotado</button>`;
-            }
+            let btn = `<button type="button" class="btn-success" data-action="generate-ticket" data-event-id="${escapeHtml(ev.id)}">Gerar ingresso</button>`;
+            if (hasTicket) btn = `<button type="button" class="btn-secondary" disabled>INGRESSO GERADO</button>`;
+            else if (soldOut) btn = `<button type="button" class="btn-secondary" disabled>Esgotado</button>`;
 
             return `
               <div class="item">
@@ -773,394 +775,363 @@
                   <div class="item-meta">${escapeHtml(formatDate(ev.date))} · Restantes: <strong>${remaining}</strong> / ${Number(ev.limit)}</div>
                   <div class="item-meta">${escapeHtml(ev.description)}</div>
                 </div>
-                <div class="actions-row">${btnHtml}</div>
+                <div class="actions-row">${btn}</div>
               </div>
             `;
           }).join("");
-        }
 
-        if (myTickets.length === 0) {
-          els.clientTicketsList.innerHTML = `<div class="item"><span class="item-meta">Você ainda não gerou ingressos.</span></div>`;
-        } else {
-          els.clientTicketsList.innerHTML = myTickets.map((t) => {
-            const statusClass = t.used ? "pill-utilizado" : "pill-valido";
-            const statusText = t.used ? "Utilizado" : "Disponível";
+      els.clientTicketsList.innerHTML = myTickets.length === 0
+        ? `<div class="item"><span class="item-meta">Você ainda não gerou ingressos.</span></div>`
+        : myTickets.map((t) => `
+            <div class="item">
+              <div>
+                <strong>${escapeHtml(t.eventTitle)}</strong>
+                <div class="item-meta">Código: <code class="ticket-code">${escapeHtml(t.code)}</code> · Gerado em ${escapeHtml(formatDate(t.createdAt))}</div>
+              </div>
+              <span class="pill ${t.used ? "pill-utilizado" : "pill-valido"}">${t.used ? "Utilizado" : "Disponível"}</span>
+            </div>
+          `).join("");
+
+      const latestReq = db.vipRequests.find((r) => r.userId === user.id);
+      if (isVip) {
+        els.vipStatusTitle.textContent = "Status VIP: Ativo";
+        els.vipStatusDesc.textContent = "Você já possui acesso VIP liberado.";
+        els.btnRequestVip.disabled = true;
+        els.btnRequestVip.textContent = "VIP ativo";
+      } else if (latestReq && latestReq.status === "pendente") {
+        els.vipStatusTitle.textContent = "Solicitação VIP: Pendente";
+        els.vipStatusDesc.textContent = "Aguardando aprovação do administrador.";
+        els.btnRequestVip.disabled = true;
+        els.btnRequestVip.textContent = "Solicitação enviada";
+      } else {
+        els.vipStatusTitle.textContent = latestReq && latestReq.status === "recusado" ? "Solicitação VIP: Recusada" : "Status VIP: Comum";
+        els.vipStatusDesc.textContent = "Envie uma solicitação para análise da equipe administrativa.";
+        els.btnRequestVip.disabled = false;
+        els.btnRequestVip.textContent = "Solicitar entrada VIP";
+      }
+    }
+
+    function renderAdminPanel() {
+      const clients = db.users.filter((u) => u.role === "client");
+      els.statClients.textContent = String(clients.length);
+      els.statEvents.textContent = String(db.events.length);
+      els.statVips.textContent = String(clients.filter((u) => u.tier === "vip").length);
+      els.statTickets.textContent = String(db.tickets.length);
+
+      els.adminEventsList.innerHTML = db.events.length === 0
+        ? `<div class="item"><span class="item-meta">Nenhum evento cadastrado.</span></div>`
+        : db.events.map((ev) => {
+            const issued = db.tickets.filter((t) => t.eventId === ev.id).length;
             return `
               <div class="item">
                 <div>
-                  <strong>${escapeHtml(t.eventTitle)}</strong>
-                  <div class="item-meta">Código: <code class="ticket-code">${escapeHtml(t.code)}</code> · Gerado em ${escapeHtml(formatDate(t.createdAt))}</div>
+                  <strong>${escapeHtml(ev.title)}</strong>
+                  <div class="item-meta">${escapeHtml(formatDate(ev.date))} · Emitidos: ${issued} / ${Number(ev.limit)}</div>
+                  <div class="item-meta">${escapeHtml(ev.description)}</div>
                 </div>
-                <span class="pill ${statusClass}">${statusText}</span>
+                <div class="actions-row">
+                  <button type="button" class="btn-danger" data-action="delete-event" data-event-id="${escapeHtml(ev.id)}">Excluir</button>
+                </div>
               </div>
             `;
           }).join("");
-        }
 
-        const latestReq = vipRequests.find((r) => r.userId === user.id);
-        if (isVip) {
-          els.vipStatusTitle.textContent = "Status VIP: Ativo";
-          els.vipStatusDesc.textContent = "Você já possui acesso VIP liberado.";
-          els.btnRequestVip.disabled = true;
-          els.btnRequestVip.textContent = "VIP ativo";
-        } else if (latestReq && latestReq.status === "pendente") {
-          els.vipStatusTitle.textContent = "Solicitação VIP: Pendente";
-          els.vipStatusDesc.textContent = "Aguardando aprovação do administrador.";
-          els.btnRequestVip.disabled = true;
-          els.btnRequestVip.textContent = "Solicitação enviada";
-        } else {
-          els.vipStatusTitle.textContent = latestReq && latestReq.status === "recusado"
-            ? "Solicitação VIP: Recusada"
-            : "Status VIP: Comum";
-          els.vipStatusDesc.textContent = "Envie uma solicitação para análise da equipe administrativa.";
-          els.btnRequestVip.disabled = false;
-          els.btnRequestVip.textContent = "Solicitar entrada VIP";
-        }
-      }
+      const pendingVip = db.vipRequests.filter((r) => r.status === "pendente");
+      els.adminVipRequestsList.innerHTML = pendingVip.length === 0
+        ? `<div class="item"><span class="item-meta">Nenhuma solicitação VIP pendente.</span></div>`
+        : pendingVip.map((req) => `
+            <div class="item">
+              <div>
+                <strong>${escapeHtml(req.userName)}</strong> (@${escapeHtml(req.username)})
+                <div class="item-meta">Solicitado em ${escapeHtml(formatDate(req.createdAt))}</div>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn-success" data-action="approve-vip" data-req-id="${escapeHtml(req.id)}">Aprovar</button>
+                <button type="button" class="btn-danger" data-action="reject-vip" data-req-id="${escapeHtml(req.id)}">Recusar</button>
+              </div>
+            </div>
+          `).join("");
 
-      function renderAdminPanel(users, events, tickets, vipRequests) {
-        const clientUsers = users.filter((u) => u.role === "client");
-        const vipCount = clientUsers.filter((u) => u.tier === "vip").length;
-
-        els.statClients.textContent = String(clientUsers.length);
-        els.statEvents.textContent = String(events.length);
-        els.statVips.textContent = String(vipCount);
-        els.statTickets.textContent = String(tickets.length);
-
-        els.adminEventsList.innerHTML = events.length === 0
-          ? `<div class="item"><span class="item-meta">Nenhum evento cadastrado.</span></div>`
-          : events.map((ev) => {
-              const issued = tickets.filter((t) => t.eventId === ev.id).length;
-              return `
-                <div class="item">
-                  <div>
-                    <strong>${escapeHtml(ev.title)}</strong>
-                    <div class="item-meta">${escapeHtml(formatDate(ev.date))} · Emitidos: ${issued} / ${Number(ev.limit)}</div>
-                    <div class="item-meta">${escapeHtml(ev.description)}</div>
-                  </div>
-                  <div class="actions-row">
-                    <button type="button" class="btn-danger" data-action="delete-event" data-event-id="${escapeHtml(ev.id)}">Excluir</button>
-                  </div>
-                </div>
-              `;
-            }).join("");
-
-        const pendingVip = vipRequests.filter((r) => r.status === "pendente");
-        els.adminVipRequestsList.innerHTML = pendingVip.length === 0
-          ? `<div class="item"><span class="item-meta">Nenhuma solicitação VIP pendente.</span></div>`
-          : pendingVip.map((req) => `
+      els.adminUsersList.innerHTML = clients.length === 0
+        ? `<div class="item"><span class="item-meta">Nenhum cliente cadastrado.</span></div>`
+        : clients.map((u) => {
+            const isVip = u.tier === "vip";
+            return `
               <div class="item">
                 <div>
-                  <strong>${escapeHtml(req.userName)}</strong> (@${escapeHtml(req.username)})
-                  <div class="item-meta">Solicitado em ${escapeHtml(formatDate(req.createdAt))}</div>
+                  <strong>${escapeHtml(u.name)}</strong> (@${escapeHtml(u.username)})
+                  <div class="item-meta">
+                    <span class="pill ${isVip ? "pill-vip" : "pill-comum"}">${isVip ? "VIP" : "COMUM"}</span>
+                    ${u.banned ? `<span class="pill pill-banido">BLOQUEADO</span>` : `<span class="pill pill-valido">ATIVO</span>`}
+                  </div>
                 </div>
                 <div class="actions-row">
-                  <button type="button" class="btn-success" data-action="approve-vip" data-req-id="${escapeHtml(req.id)}">Aprovar</button>
-                  <button type="button" class="btn-danger" data-action="reject-vip" data-req-id="${escapeHtml(req.id)}">Recusar</button>
+                  <button type="button" class="${isVip ? "btn-secondary" : "btn-info"}" data-action="toggle-vip" data-user-id="${escapeHtml(u.id)}">
+                    ${isVip ? "Rebaixar para comum" : "Promover para VIP"}
+                  </button>
+                  <button type="button" class="${u.banned ? "btn-success" : "btn-danger"}" data-action="toggle-ban" data-user-id="${escapeHtml(u.id)}">
+                    ${u.banned ? "Desbloquear" : "Bloquear"}
+                  </button>
                 </div>
               </div>
-            `).join("");
+            `;
+          }).join("");
 
-        els.adminUsersList.innerHTML = clientUsers.length === 0
-          ? `<div class="item"><span class="item-meta">Nenhum cliente cadastrado.</span></div>`
-          : clientUsers.map((u) => {
-              const isVip = u.tier === "vip";
-              return `
-                <div class="item">
-                  <div>
-                    <strong>${escapeHtml(u.name)}</strong> (@${escapeHtml(u.username)})
-                    <div class="item-meta">
-                      <span class="pill ${isVip ? "pill-vip" : "pill-comum"}">${isVip ? "VIP" : "COMUM"}</span>
-                      ${u.banned ? `<span class="pill pill-banido">BLOQUEADO</span>` : `<span class="pill pill-valido">ATIVO</span>`}
-                    </div>
-                  </div>
-                  <div class="actions-row">
-                    <button type="button" class="${isVip ? "btn-secondary" : "btn-info"}" data-action="toggle-vip" data-user-id="${escapeHtml(u.id)}">
-                      ${isVip ? "Rebaixar para comum" : "Promover para VIP"}
-                    </button>
-                    <button type="button" class="${u.banned ? "btn-success" : "btn-danger"}" data-action="toggle-ban" data-user-id="${escapeHtml(u.id)}">
-                      ${u.banned ? "Desbloquear" : "Bloquear"}
-                    </button>
-                  </div>
-                </div>
-              `;
-            }).join("");
-
-        els.adminTicketsList.innerHTML = tickets.length === 0
-          ? `<div class="item"><span class="item-meta">Nenhum ingresso gerado até agora.</span></div>`
-          : tickets.map((t) => `
-              <div class="item">
-                <div>
-                  <code class="ticket-code">${escapeHtml(t.code)}</code> · <strong>${escapeHtml(t.eventTitle)}</strong>
-                  <div class="item-meta">Cliente: ${escapeHtml(t.userName)} (@${escapeHtml(t.username)}) · ${escapeHtml(formatDate(t.createdAt))}</div>
-                </div>
-                <span class="pill ${t.used ? "pill-utilizado" : "pill-valido"}">${t.used ? "Utilizado" : "Válido"}</span>
+      els.adminTicketsList.innerHTML = db.tickets.length === 0
+        ? `<div class="item"><span class="item-meta">Nenhum ingresso gerado até agora.</span></div>`
+        : db.tickets.map((t) => `
+            <div class="item">
+              <div>
+                <code class="ticket-code">${escapeHtml(t.code)}</code> · <strong>${escapeHtml(t.eventTitle)}</strong>
+                <div class="item-meta">Cliente: ${escapeHtml(t.userName)} (@${escapeHtml(t.username)}) · ${escapeHtml(formatDate(t.createdAt))}</div>
               </div>
-            `).join("");
+              <span class="pill ${t.used ? "pill-utilizado" : "pill-valido"}">${t.used ? "Utilizado" : "Válido"}</span>
+            </div>
+          `).join("");
+    }
+
+    els.btnRefresh.addEventListener("click", () => pullFromSupabase(false));
+
+    els.btnFocusRegister.addEventListener("click", () => {
+      els.registerForm.scrollIntoView({ behavior: "smooth", block: "center" });
+      els.registerName.focus();
+    });
+
+    els.loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await pullFromSupabase(true);
+      const username = els.loginForm.username.value.trim().toLowerCase();
+      const password = els.loginForm.password.value;
+      const user = db.users.find((u) => u.username.toLowerCase() === username);
+
+      if (!user || user.passwordHash !== hashPassword(password)) {
+        showToast("Usuário ou senha inválidos.", "err");
+        return;
+      }
+      if (user.banned) {
+        showToast("Esta conta está bloqueada.", "err");
+        return;
       }
 
-      els.btnFocusRegister.addEventListener("click", () => {
-        els.registerForm.scrollIntoView({ behavior: "smooth", block: "center" });
-        els.registerName.focus();
-      });
-
-      els.loginForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const username = els.loginForm.username.value.trim().toLowerCase();
-        const password = els.loginForm.password.value;
-        const users = readStorage(STORAGE_KEYS.users, []);
-        const user = users.find((u) => u.username.toLowerCase() === username);
-
-        if (!user || user.passwordHash !== hashPassword(password)) {
-          showToast("Usuário ou senha inválidos.", "err");
-          return;
-        }
-        if (user.banned) {
-          showToast("Esta conta está bloqueada.", "err");
-          return;
-        }
-
-        setSession(user.id);
-        els.loginForm.reset();
-        showToast(`Bem-vindo, ${user.name}!`, "ok");
-        render();
-      });
-
-      els.registerForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const name = els.registerForm.name.value.trim();
-        const username = els.registerForm.username.value.trim().toLowerCase();
-        const password = els.registerForm.password.value;
-
-        if (!name || !username || password.length < 4) {
-          showToast("Preencha todos os campos corretamente (senha mín. 4 caracteres).", "err");
-          return;
-        }
-
-        const users = readStorage(STORAGE_KEYS.users, []);
-        if (users.some((u) => u.username.toLowerCase() === username)) {
-          showToast("Este nome de usuário já está em uso.", "err");
-          return;
-        }
-
-        const newUser = {
-          id: "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
-          name,
-          username,
-          passwordHash: hashPassword(password),
-          role: "client",
-          tier: "comum",
-          banned: false
-        };
-
-        users.push(newUser);
-        writeStorage(STORAGE_KEYS.users, users);
-        setSession(newUser.id);
-        els.registerForm.reset();
-        showToast("Conta criada com sucesso!", "ok");
-        render();
-      });
-
-      els.btnLogout.addEventListener("click", () => {
-        setSession(null);
-        els.validationResult.textContent = "Digite um código de ingresso e clique em Validar ingresso.";
-        showToast("Sessão encerrada.", "info");
-        render();
-      });
-
-      els.btnRequestVip.addEventListener("click", () => {
-        const user = getCurrentUser();
-        if (!user || user.role !== "client" || user.tier === "vip") return;
-
-        const vipRequests = readStorage(STORAGE_KEYS.vipRequests, []);
-        const hasPending = vipRequests.some((r) => r.userId === user.id && r.status === "pendente");
-        if (hasPending) {
-          showToast("Você já tem uma solicitação VIP pendente.", "info");
-          return;
-        }
-
-        vipRequests.unshift({
-          id: "vip-" + Date.now().toString(36),
-          userId: user.id,
-          userName: user.name,
-          username: user.username,
-          status: "pendente",
-          createdAt: new Date().toISOString()
-        });
-
-        writeStorage(STORAGE_KEYS.vipRequests, vipRequests);
-        showToast("Solicitação VIP enviada ao administrador.", "ok");
-        render();
-      });
-
-      els.createEventForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const user = getCurrentUser();
-        if (!user || user.role !== "admin") return;
-
-        const title = els.createEventForm.title.value.trim();
-        const date = els.createEventForm.date.value;
-        const limit = Number(els.createEventForm.limit.value);
-        const description = els.createEventForm.description.value.trim();
-
-        if (!title || !date || !description || !Number.isFinite(limit) || limit < 1) {
-          showToast("Dados do evento inválidos.", "err");
-          return;
-        }
-
-        const events = readStorage(STORAGE_KEYS.events, []);
-        events.unshift({
-          id: "ev-" + Date.now().toString(36),
-          title,
-          date,
-          description,
-          limit: Math.floor(limit)
-        });
-
-        writeStorage(STORAGE_KEYS.events, events);
-        els.createEventForm.reset();
-        els.createEventForm.limit.value = "100";
-        showToast("Evento criado com sucesso.", "ok");
-        render();
-      });
-
-      els.validateForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const user = getCurrentUser();
-        if (!user || user.role !== "security") return;
-
-        const code = els.ticketCodeInput.value.trim().toUpperCase();
-        if (!code) return;
-
-        const tickets = readStorage(STORAGE_KEYS.tickets, []);
-        const idx = tickets.findIndex((t) => t.code.toUpperCase() === code);
-
-        if (idx === -1) {
-          els.validationResult.innerHTML = `<span class="pill pill-inexistente">INEXISTENTE</span> Nenhum ingresso encontrado para o código <code class="ticket-code">${escapeHtml(code)}</code>.`;
-          showToast("Ingresso inexistente.", "err");
-          return;
-        }
-
-        const ticket = tickets[idx];
-        if (ticket.used) {
-          els.validationResult.innerHTML = `<span class="pill pill-utilizado">JÁ UTILIZADO</span> Ingresso <code class="ticket-code">${escapeHtml(ticket.code)}</code> de <strong>${escapeHtml(ticket.userName)}</strong> (${escapeHtml(ticket.eventTitle)}) já foi validado anteriormente.`;
-          showToast("Ingresso já utilizado.", "err");
-          return;
-        }
-
-        tickets[idx] = {
-          ...ticket,
-          used: true,
-          usedAt: new Date().toISOString()
-        };
-        writeStorage(STORAGE_KEYS.tickets, tickets);
-
-        els.validationResult.innerHTML = `<span class="pill pill-valido">VÁLIDO</span> Entrada liberada e marcada como utilizada para <strong>${escapeHtml(ticket.userName)}</strong> — ${escapeHtml(ticket.eventTitle)} (<code class="ticket-code">${escapeHtml(ticket.code)}</code>).`;
-        showToast("Ingresso validado com sucesso!", "ok");
-      });
-
-      document.addEventListener("click", (event) => {
-        const target = event.target.closest("button[data-action]");
-        if (!target) return;
-
-        const action = target.dataset.action;
-        const currentUser = getCurrentUser();
-        if (!currentUser) return;
-
-        if (action === "generate-ticket" && currentUser.role === "client") {
-          const eventId = target.dataset.eventId;
-          const events = readStorage(STORAGE_KEYS.events, []);
-          const tickets = readStorage(STORAGE_KEYS.tickets, []);
-          const ev = events.find((e) => e.id === eventId);
-          if (!ev) return;
-
-          if (tickets.some((t) => t.eventId === eventId && t.userId === currentUser.id)) {
-            showToast("Você já gerou ingresso para este evento.", "info");
-            render();
-            return;
-          }
-
-          const issuedCount = tickets.filter((t) => t.eventId === eventId).length;
-          if (issuedCount >= Number(ev.limit)) {
-            showToast("Ingressos esgotados para este evento.", "err");
-            render();
-            return;
-          }
-
-          const existingCodes = new Set(tickets.map((t) => t.code));
-          let code = generateTicketCode();
-          while (existingCodes.has(code)) {
-            code = generateTicketCode();
-          }
-
-          tickets.unshift({
-            id: "tk-" + Date.now().toString(36),
-            code,
-            eventId: ev.id,
-            eventTitle: ev.title,
-            userId: currentUser.id,
-            userName: currentUser.name,
-            username: currentUser.username,
-            used: false,
-            createdAt: new Date().toISOString()
-          });
-
-          writeStorage(STORAGE_KEYS.tickets, tickets);
-          showToast(`Ingresso gerado: ${code}`, "ok");
-          render();
-          return;
-        }
-
-        if (currentUser.role !== "admin") return;
-
-        if (action === "delete-event") {
-          const eventId = target.dataset.eventId;
-          const events = readStorage(STORAGE_KEYS.events, []).filter((e) => e.id !== eventId);
-          writeStorage(STORAGE_KEYS.events, events);
-          showToast("Evento excluído.", "ok");
-          render();
-        } else if (action === "approve-vip" || action === "reject-vip") {
-          const reqId = target.dataset.reqId;
-          const vipRequests = readStorage(STORAGE_KEYS.vipRequests, []);
-          const req = vipRequests.find((r) => r.id === reqId);
-          if (!req) return;
-
-          const approve = action === "approve-vip";
-          req.status = approve ? "aprovado" : "recusado";
-          writeStorage(STORAGE_KEYS.vipRequests, vipRequests);
-
-          if (approve) {
-            const users = readStorage(STORAGE_KEYS.users, []);
-            const nextUsers = users.map((u) => (u.id === req.userId ? { ...u, tier: "vip" } : u));
-            writeStorage(STORAGE_KEYS.users, nextUsers);
-          }
-
-          showToast(approve ? "Solicitação VIP aprovada." : "Solicitação VIP recusada.", "ok");
-          render();
-        } else if (action === "toggle-vip") {
-          const userId = target.dataset.userId;
-          const users = readStorage(STORAGE_KEYS.users, []);
-          const nextUsers = users.map((u) => (
-            u.id === userId ? { ...u, tier: u.tier === "vip" ? "comum" : "vip" } : u
-          ));
-          writeStorage(STORAGE_KEYS.users, nextUsers);
-          showToast("Nível VIP atualizado.", "ok");
-          render();
-        } else if (action === "toggle-ban") {
-          const userId = target.dataset.userId;
-          const users = readStorage(STORAGE_KEYS.users, []);
-          const nextUsers = users.map((u) => (
-            u.id === userId ? { ...u, banned: !u.banned } : u
-          ));
-          writeStorage(STORAGE_KEYS.users, nextUsers);
-          showToast("Status de bloqueio atualizado.", "ok");
-          render();
-        }
-      });
-
-      ensureSeedData();
+      setSessionUserId(user.id);
+      els.loginForm.reset();
+      showToast(`Bem-vindo, ${user.name}!`, "ok");
       render();
-    })();
+    });
+
+    els.registerForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      await pullFromSupabase(true);
+
+      const name = els.registerForm.name.value.trim();
+      const username = els.registerForm.username.value.trim().toLowerCase();
+      const password = els.registerForm.password.value;
+
+      if (!name || !username || password.length < 4) {
+        showToast("Preencha todos os campos corretamente (senha mín. 4 caracteres).", "err");
+        return;
+      }
+      if (db.users.some((u) => u.username.toLowerCase() === username)) {
+        showToast("Este nome de usuário já está em uso.", "err");
+        return;
+      }
+
+      const newUser = {
+        id: "u-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 6),
+        name,
+        username,
+        passwordHash: hashPassword(password),
+        role: "client",
+        tier: "comum",
+        banned: false
+      };
+
+      const nextDb = { ...db, users: [...db.users, newUser] };
+      await pushToSupabase(nextDb);
+      setSessionUserId(newUser.id);
+      els.registerForm.reset();
+      showToast("Conta criada com sucesso!", "ok");
+      render();
+    });
+
+    els.btnLogout.addEventListener("click", () => {
+      setSessionUserId(null);
+      els.validationResult.textContent = "Digite um código de ingresso e clique em Validar ingresso.";
+      showToast("Sessão encerrada.", "info");
+      render();
+    });
+
+    els.btnRequestVip.addEventListener("click", async () => {
+      const user = getCurrentUser();
+      if (!user || user.role !== "client" || user.tier === "vip") return;
+      await pullFromSupabase(true);
+
+      if (db.vipRequests.some((r) => r.userId === user.id && r.status === "pendente")) {
+        showToast("Você já tem uma solicitação VIP pendente.", "info");
+        return;
+      }
+
+      const req = {
+        id: "vip-" + Date.now().toString(36),
+        userId: user.id,
+        userName: user.name,
+        username: user.username,
+        status: "pendente",
+        createdAt: new Date().toISOString()
+      };
+
+      await pushToSupabase({ ...db, vipRequests: [req, ...db.vipRequests] });
+      showToast("Solicitação VIP enviada ao administrador.", "ok");
+    });
+
+    els.createEventForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== "admin") return;
+
+      const title = els.createEventForm.title.value.trim();
+      const date = els.createEventForm.date.value;
+      const limit = Number(els.createEventForm.limit.value);
+      const description = els.createEventForm.description.value.trim();
+      if (!title || !date || !description || !Number.isFinite(limit) || limit < 1) return;
+
+      await pullFromSupabase(true);
+      const ev = {
+        id: "ev-" + Date.now().toString(36),
+        title,
+        date,
+        description,
+        limit: Math.floor(limit)
+      };
+
+      await pushToSupabase({ ...db, events: [ev, ...db.events] });
+      els.createEventForm.reset();
+      els.createEventForm.limit.value = "100";
+      showToast("Evento criado ao vivo.", "ok");
+    });
+
+    els.validateForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const user = getCurrentUser();
+      if (!user || user.role !== "security") return;
+
+      await pullFromSupabase(true);
+      const code = els.ticketCodeInput.value.trim().toUpperCase();
+      if (!code) return;
+
+      const idx = db.tickets.findIndex((t) => t.code.toUpperCase() === code);
+      if (idx === -1) {
+        els.validationResult.innerHTML = `<span class="pill pill-inexistente">INEXISTENTE</span> Nenhum ingresso encontrado para <code class="ticket-code">${escapeHtml(code)}</code>.`;
+        showToast("Ingresso inexistente.", "err");
+        return;
+      }
+
+      const ticket = db.tickets[idx];
+      if (ticket.used) {
+        els.validationResult.innerHTML = `<span class="pill pill-utilizado">JÁ UTILIZADO</span> Ingresso <code class="ticket-code">${escapeHtml(ticket.code)}</code> de <strong>${escapeHtml(ticket.userName)}</strong> já foi utilizado.`;
+        showToast("Ingresso já utilizado.", "err");
+        return;
+      }
+
+      const nextTickets = db.tickets.slice();
+      nextTickets[idx] = { ...ticket, used: true, usedAt: new Date().toISOString() };
+      await pushToSupabase({ ...db, tickets: nextTickets });
+
+      els.validationResult.innerHTML = `<span class="pill pill-valido">VÁLIDO</span> Entrada liberada para <strong>${escapeHtml(ticket.userName)}</strong> — ${escapeHtml(ticket.eventTitle)} (<code class="ticket-code">${escapeHtml(ticket.code)}</code>).`;
+      showToast("Ingresso validado ao vivo!", "ok");
+    });
+
+    document.addEventListener("click", async (event) => {
+      const target = event.target.closest("button[data-action]");
+      if (!target) return;
+
+      const action = target.dataset.action;
+      const currentUser = getCurrentUser();
+      if (!currentUser) return;
+
+      await pullFromSupabase(true);
+
+      if (action === "generate-ticket" && currentUser.role === "client") {
+        const eventId = target.dataset.eventId;
+        const ev = db.events.find((e) => e.id === eventId);
+        if (!ev) return;
+
+        if (db.tickets.some((t) => t.eventId === eventId && t.userId === currentUser.id)) {
+          showToast("Você já gerou ingresso para este evento.", "info");
+          render();
+          return;
+        }
+
+        const issuedCount = db.tickets.filter((t) => t.eventId === eventId).length;
+        if (issuedCount >= Number(ev.limit)) {
+          showToast("Ingressos esgotados.", "err");
+          render();
+          return;
+        }
+
+        const usedCodes = new Set(db.tickets.map((t) => t.code));
+        let code = generateTicketCode();
+        while (usedCodes.has(code)) code = generateTicketCode();
+
+        const ticket = {
+          id: "tk-" + Date.now().toString(36),
+          code,
+          eventId: ev.id,
+          eventTitle: ev.title,
+          userId: currentUser.id,
+          userName: currentUser.name,
+          username: currentUser.username,
+          used: false,
+          createdAt: new Date().toISOString()
+        };
+
+        await pushToSupabase({ ...db, tickets: [ticket, ...db.tickets] });
+        showToast(`Ingresso gerado: ${code}`, "ok");
+        return;
+      }
+
+      if (currentUser.role !== "admin") return;
+
+      if (action === "delete-event") {
+        const eventId = target.dataset.eventId;
+        await pushToSupabase({ ...db, events: db.events.filter((e) => e.id !== eventId) });
+        showToast("Evento excluído.", "ok");
+      } else if (action === "approve-vip" || action === "reject-vip") {
+        const reqId = target.dataset.reqId;
+        const req = db.vipRequests.find((r) => r.id === reqId);
+        if (!req) return;
+        const approve = action === "approve-vip";
+        const nextReqs = db.vipRequests.map((r) => (r.id === reqId ? { ...r, status: approve ? "aprovado" : "recusado" } : r));
+        const nextUsers = approve
+          ? db.users.map((u) => (u.id === req.userId ? { ...u, tier: "vip" } : u))
+          : db.users;
+        await pushToSupabase({ ...db, vipRequests: nextReqs, users: nextUsers });
+        showToast(approve ? "VIP aprovado." : "VIP recusado.", "ok");
+      } else if (action === "toggle-vip") {
+        const userId = target.dataset.userId;
+        const nextUsers = db.users.map((u) => (u.id === userId ? { ...u, tier: u.tier === "vip" ? "comum" : "vip" } : u));
+        await pushToSupabase({ ...db, users: nextUsers });
+        showToast("Nível VIP atualizado.", "ok");
+      } else if (action === "toggle-ban") {
+        const userId = target.dataset.userId;
+        const nextUsers = db.users.map((u) => (u.id === userId ? { ...u, banned: !u.banned } : u));
+        await pushToSupabase({ ...db, users: nextUsers });
+        showToast("Bloqueio atualizado.", "ok");
+      }
+    });
+
+    supabase
+      .channel("lifeclub-db-live")
+      .on("postgres_changes", { event: "*", schema: "public", table: TABLE_NAME }, () => {
+        pullFromSupabase(true);
+      })
+      .subscribe((status) => {
+        if (status === "SUBSCRIBED") setSyncStatus("ok", "Ao vivo com Supabase");
+      });
+
+    render();
+    pullFromSupabase(true);
+    setInterval(() => pullFromSupabase(true), 6000);
   </script>
 </body>
 </html>
